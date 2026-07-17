@@ -561,8 +561,9 @@ button:active {
   --rh-top:#ffffff; --rh-a:#d9c9ef; --rh-b:#d9c9ef; --rh-c:#b89ad9;
   --r-eye:#e040dd; --r-acc:#e040dd; --r-glow:drop-shadow(0 0 10px #e040dd);
 }
-.robot-container { filter: var(--r-glow, none); }
-/* NB: geen transform-animatie op .robot-container — dat zou de JS-positionering (translate3d) overschrijven. */
+/* NB: GEEN filter/animatie op .robot-container. Een CSS-filter (glow) breekt transform-style:
+   preserve-3d en slaat de robot plat; een transform-animatie zou de JS-positionering overschrijven.
+   De skin-kleuren (neon/kristal) onderscheiden de tiers al voldoende. */
 
 /* ============ Fase 1: schermrouter ============ */
 @keyframes bobS { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
