@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Blokbot - Mecha-Route</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&amp;family=Fredoka:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Titelscherm (gevuld door screens.js) -->
+  <div id="screen-title" class="screen"></div>
+
+  <!-- Wereldkaart (gevuld door screens.js) -->
+  <div id="screen-map" class="screen"></div>
+
+  <!-- Werkplaats (gevuld door screens.js) -->
+  <div id="screen-workshop" class="screen"></div>
+
+  <!-- Spel-scherm -->
+  <div class="app-container screen" id="screen-game">
+    <!-- Header -->
+    <div class="header">
+      <div class="title">BLOKBOT</div>
+      <div class="spacer"></div>
+      <button class="name-btn" id="btn-name">ROBO</button>
+      <button class="reset-btn" id="btn-reset">
+        <svg viewBox="0 0 100 100" class="reset-icon">
+          <g transform="scale(-1,1) translate(-100,0)">
+            <polygon points="22,88 22,42 58,42 58,20 92,50 58,80 58,58 40,58 40,88" fill="#ffffff"></polygon>
+          </g>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <div class="board-wrapper" id="board-wrapper">
+        <div class="board-scaler" id="board-scaler">
+          <div class="board-isometric" id="board">
+            <!-- Tiles and Robot rendered by JS will go here -->
+          </div>
+        </div>
+      </div>
+      
+      <!-- Dice Area -->
+      <div class="dice-area">
+        <div class="dice-hint" id="dice-hint"></div>
+        <button class="dice-btn" id="btn-dice">
+          <div class="dice-empty" id="dice-empty">?</div>
+          <div id="dice-dots-container"></div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Command Palette -->
+    <div class="command-palette">
+      <div class="actions">
+        <!-- Forward -->
+        <button class="act-btn btn-green" id="btn-add-f">
+          <svg viewBox="0 0 100 100" style="width:48px;height:48px"><polygon points="50,8 88,46 66,46 66,92 34,92 34,46 12,46" fill="#ffffff"></polygon></svg>
+        </button>
+        <!-- Left -->
+        <button class="act-btn btn-blue" id="btn-add-l">
+          <svg viewBox="0 0 100 100" style="width:48px;height:48px"><g transform="scale(-1,1) translate(-100,0)"><polygon points="22,88 22,42 58,42 58,20 92,50 58,80 58,58 40,58 40,88" fill="#ffffff"></polygon></g></svg>
+        </button>
+        <!-- Right -->
+        <button class="act-btn btn-blue" id="btn-add-r">
+          <svg viewBox="0 0 100 100" style="width:48px;height:48px"><polygon points="22,88 22,42 58,42 58,20 92,50 58,80 58,58 40,58 40,88" fill="#ffffff"></polygon></svg>
+        </button>
+        <!-- Jump -->
+        <button class="act-btn btn-orange" id="btn-add-j">
+          <svg viewBox="0 0 100 100" style="width:48px;height:48px"><polygon points="50,4 82,36 62,36 62,60 38,60 38,36 18,36" fill="#ffffff"></polygon><rect x="12" y="76" width="22" height="16" fill="#ffffff"></rect><rect x="66" y="76" width="22" height="16" fill="#ffffff"></rect></svg>
+        </button>
+      </div>
+      
+      <div class="divider"></div>
+      
+      <div class="timeline" id="timeline">
+        <!-- Timeline slots will go here -->
+      </div>
+      
+      <button class="trash-btn" id="btn-trash">
+        <svg viewBox="0 0 100 100" style="width:44px;height:44px"><rect x="40" y="14" width="20" height="10" fill="#ffffff"></rect><rect x="20" y="24" width="60" height="10" fill="#ffffff"></rect><rect x="26" y="40" width="48" height="48" fill="#ffffff"></rect><rect x="38" y="48" width="6" height="32" fill="#ef4646"></rect><rect x="56" y="48" width="6" height="32" fill="#ef4646"></rect></svg>
+      </button>
+      
+      <button class="start-btn" id="btn-start">
+        <svg viewBox="0 0 100 100" style="width:52px;height:52px"><polygon points="30,18 84,50 30,82" fill="#ffffff"></polygon></svg>
+      </button>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="modal-name">
+      <div class="modal-content">
+        <div class="modal-title">HOE HEET JOUW ROBOT?</div>
+        <input type="text" class="name-input" id="input-name" maxlength="12" value="ROBO">
+        <button class="save-btn" id="btn-save-name">
+          <svg viewBox="0 0 100 100" style="width:44px;height:44px"><polygon points="14,55 26,43 42,59 74,20 88,31 44,82" fill="#ffffff"></polygon></svg>
+        </button>
+      </div>
+    </div>
+    
+  </div>
+
+  <!-- Level-voltooid-scherm (overlay, gevuld door screens.js) -->
+  <div id="screen-complete" class="screen-overlay"></div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

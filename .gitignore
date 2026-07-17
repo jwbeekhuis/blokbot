@@ -1,0 +1,10 @@
+# Bron-assets / handoff-bundels (niet nodig voor de game)
+*.zip
+voxel-toy-block-mecha-game/
+
+# Systeem / tooling
+.DS_Store
+node_modules/
+.vercel/
+*.log
+.playwright-mcp/

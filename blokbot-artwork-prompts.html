@@ -1,0 +1,571 @@
+<title>Blokbot — Groter Geheel & Artwork-prompts</title>
+<style>
+  :root{
+    --ground:#dfeef4; --panel:#ffffff; --panel-2:#f2f8fb;
+    --ink:#15283f; --ink-soft:#4d6079; --line:#1d3557; --hair:#c3d6e0;
+    --shadow:rgba(29,53,87,.30);
+    --t1:#ef4646; --t1b:#f6a821; --sky:#2f8fdd; --grass:#3f9b34;
+    --t2:#0e94a8; --t2glow:#35f0ff; --t3:#c033bd; --t3glow:#e040dd;
+    --accent:var(--t1);
+    --maxw:1080px;
+    --disp:"Bungee","Arial Black","Helvetica Neue",system-ui,sans-serif;
+    --body:"Fredoka",ui-rounded,"Segoe UI",system-ui,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --ground:#0c1220; --panel:#141d2c; --panel-2:#101825;
+      --ink:#eaf3fa; --ink-soft:#9fb4ca; --line:#33507a; --hair:#26344a;
+      --shadow:rgba(0,0,0,.55);
+      --t1:#ff5b5b; --t1b:#ffc042; --sky:#4aa6ef; --grass:#57b845;
+      --t2:#35f0ff; --t3:#e040dd;
+    }
+  }
+  :root[data-theme="light"]{
+    --ground:#dfeef4; --panel:#ffffff; --panel-2:#f2f8fb;
+    --ink:#15283f; --ink-soft:#4d6079; --line:#1d3557; --hair:#c3d6e0;
+    --shadow:rgba(29,53,87,.30);
+    --t1:#ef4646; --t1b:#f6a821; --sky:#2f8fdd; --grass:#3f9b34; --t2:#0e94a8; --t3:#c033bd;
+  }
+  :root[data-theme="dark"]{
+    --ground:#0c1220; --panel:#141d2c; --panel-2:#101825;
+    --ink:#eaf3fa; --ink-soft:#9fb4ca; --line:#33507a; --hair:#26344a;
+    --shadow:rgba(0,0,0,.55);
+    --t1:#ff5b5b; --t1b:#ffc042; --sky:#4aa6ef; --grass:#57b845; --t2:#35f0ff; --t3:#e040dd;
+  }
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);
+    line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;border-bottom:5px solid var(--line);
+    background:
+      radial-gradient(120% 90% at 82% 8%, color-mix(in srgb,var(--sky) 40%,transparent), transparent 60%),
+      linear-gradient(180deg, color-mix(in srgb,var(--sky) 22%, var(--panel)) , var(--panel));}
+  .hero .wrap{padding-top:52px;padding-bottom:56px;position:relative;z-index:2}
+  .eyebrow{font-family:var(--disp);text-transform:uppercase;letter-spacing:.22em;
+    font-size:.72rem;color:var(--ink-soft);display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:26px;height:14px;background:var(--t1);
+    border:3px solid var(--line);display:inline-block}
+  h1{font-family:var(--disp);font-weight:400;letter-spacing:.02em;line-height:.98;
+    text-transform:uppercase;text-wrap:balance;margin:.35em 0 .1em;
+    font-size:clamp(2.6rem,9vw,5.2rem);color:var(--line);
+    text-shadow:4px 4px 0 color-mix(in srgb,var(--t1) 85%,var(--line));}
+  @media (prefers-color-scheme:dark){h1{color:var(--ink);text-shadow:4px 4px 0 var(--t1)}}
+  :root[data-theme="dark"] h1{color:var(--ink);text-shadow:4px 4px 0 var(--t1)}
+  .lede{font-size:clamp(1.05rem,2.4vw,1.4rem);max-width:34ch;color:var(--ink);
+    font-weight:500;margin:.4em 0 0}
+  .lede b{color:var(--t1)}
+  .hero-meta{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+  .tag{font-family:var(--disp);font-size:.66rem;text-transform:uppercase;letter-spacing:.12em;
+    padding:7px 11px;border:3px solid var(--line);background:var(--panel);
+    box-shadow:4px 4px 0 var(--shadow)}
+  .tag.t1{border-color:var(--t1)} .tag.t2{border-color:var(--t2)} .tag.t3{border-color:var(--t3)}
+
+  /* isometric voxel bot in hero */
+  .stage{position:absolute;right:4%;top:50%;transform:translateY(-50%);z-index:1;
+    width:320px;height:320px;opacity:.96;pointer-events:none}
+  .iso{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%) rotateX(55deg) rotateZ(-45deg);
+    transform-style:preserve-3d;animation:bob 3.6s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translate(-50%,-50%) rotateX(55deg) rotateZ(-45deg) translateZ(0)}
+    50%{transform:translate(-50%,-50%) rotateX(55deg) rotateZ(-45deg) translateZ(16px)}}
+  .cube{position:absolute;transform-style:preserve-3d}
+  .cube .top,.cube .s1,.cube .s2{position:absolute}
+  @media (max-width:840px){.stage{display:none}}
+  @media (prefers-reduced-motion:reduce){.iso{animation:none}}
+
+  /* ---------- Sections ---------- */
+  section{padding:48px 0}
+  .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  .sec-kicker{font-family:var(--disp);font-size:.7rem;text-transform:uppercase;letter-spacing:.2em;
+    color:var(--accent)}
+  h2{font-family:var(--disp);font-weight:400;text-transform:uppercase;letter-spacing:.01em;
+    font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.02;margin:.15em 0 .1em;color:var(--ink);
+    text-wrap:balance}
+  .sec-intro{color:var(--ink-soft);max-width:62ch;margin:0 0 24px;font-size:1.02rem}
+  h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;letter-spacing:.03em;
+    font-size:1rem;margin:0;color:var(--ink)}
+
+  /* stage timeline */
+  .stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}
+  .stage-card{background:var(--panel);border:4px solid var(--line);padding:16px 14px;
+    box-shadow:6px 6px 0 var(--shadow);position:relative}
+  .stage-card .no{font-family:var(--disp);font-size:.7rem;color:var(--ink-soft);letter-spacing:.1em}
+  .stage-card .nm{font-family:var(--disp);font-size:.95rem;margin:6px 0 4px;text-transform:uppercase}
+  .stage-card p{margin:0;font-size:.86rem;color:var(--ink-soft);line-height:1.45}
+  .chip{display:inline-block;font-family:var(--disp);font-size:.58rem;letter-spacing:.1em;
+    text-transform:uppercase;padding:3px 7px;border:3px solid var(--line);margin-top:10px}
+  .c-t1{border-color:var(--t1);color:var(--t1)}
+  .c-t2{border-color:var(--t2);color:var(--t2)}
+  .c-t3{border-color:var(--t3);color:var(--t3)}
+  .c-base{border-color:var(--ink-soft);color:var(--ink-soft)}
+  .c-end{border-color:var(--t1b);color:var(--t1b)}
+
+  /* two-col info grids */
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .info{background:var(--panel);border:4px solid var(--line);padding:18px;
+    box-shadow:6px 6px 0 var(--shadow)}
+  .info h3{margin-bottom:8px;display:flex;align-items:center;gap:9px}
+  .info h3::before{content:"";width:16px;height:16px;border:3px solid currentColor;flex:none}
+  .info.m1 h3{color:var(--t1)} .info.m2 h3{color:var(--t2)}
+  .info.m3 h3{color:var(--t3)} .info.m4 h3{color:var(--t1b)}
+  .info ul{margin:0;padding-left:1.1em}
+  .info li{font-size:.9rem;color:var(--ink-soft);margin:.3em 0}
+  .info li b{color:var(--ink)}
+
+  .flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+  .flow .step{background:var(--panel);border:4px solid var(--line);padding:12px 14px;
+    box-shadow:5px 5px 0 var(--shadow);font-family:var(--disp);font-size:.72rem;
+    text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center}
+  .flow .arr{align-self:center;font-weight:900;color:var(--ink-soft);font-size:1.2rem}
+
+  /* ---------- Prompt library ---------- */
+  .group-head{margin:34px 0 14px;padding-bottom:8px;border-bottom:4px solid var(--line);
+    display:flex;align-items:baseline;gap:12px}
+  .group-head .letter{font-family:var(--disp);font-size:1.3rem;color:var(--accent)}
+  .group-head h3{font-size:1.15rem}
+  .prompt{background:var(--panel);border:4px solid var(--line);margin:0 0 18px;
+    box-shadow:8px 8px 0 var(--shadow)}
+  .prompt.t1{border-left:12px solid var(--t1)}
+  .prompt.t2{border-left:12px solid var(--t2)}
+  .prompt.t3{border-left:12px solid var(--t3)}
+  .prompt.base{border-left:12px solid var(--line)}
+  .prompt > header{display:flex;align-items:center;gap:12px;padding:13px 16px;
+    border-bottom:3px solid var(--hair);flex-wrap:wrap}
+  .pnum{font-family:var(--disp);font-size:1.1rem;color:var(--ink-soft);min-width:2.1ch}
+  .prompt > header h3{flex:1;min-width:180px}
+  .copy{font-family:var(--disp);font-size:.66rem;text-transform:uppercase;letter-spacing:.1em;
+    cursor:pointer;border:3px solid var(--line);background:var(--t1b);color:var(--line);
+    padding:8px 13px;box-shadow:3px 3px 0 var(--shadow);transition:transform .08s,box-shadow .08s}
+  .copy:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+  .copy:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--shadow)}
+  .copy:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+  .copy.done{background:var(--grass);color:#fff}
+  pre{margin:0;padding:16px 18px;overflow-x:auto;font-family:var(--mono);font-size:.82rem;
+    line-height:1.55;color:var(--ink);white-space:pre-wrap;word-break:break-word;background:var(--panel-2)}
+
+  .note{background:var(--panel-2);border:4px dashed var(--line);padding:16px 18px;
+    font-size:.92rem;color:var(--ink-soft);margin-bottom:22px}
+  .note b{color:var(--ink)}
+
+  ol.how{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+  ol.how li{background:var(--panel);border:4px solid var(--line);box-shadow:6px 6px 0 var(--shadow);
+    padding:14px 16px 14px 56px;position:relative;font-size:.95rem}
+  ol.how li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;bottom:0;
+    width:44px;display:flex;align-items:center;justify-content:center;font-family:var(--disp);
+    background:var(--accent);color:#fff;border-right:4px solid var(--line)}
+
+  footer{border-top:5px solid var(--line);padding:26px 0 40px;color:var(--ink-soft);font-size:.85rem}
+  .toggle{position:fixed;top:14px;right:14px;z-index:20;font-family:var(--disp);font-size:.6rem;
+    letter-spacing:.08em;text-transform:uppercase;cursor:pointer;border:3px solid var(--line);
+    background:var(--panel);color:var(--ink);padding:8px 11px;box-shadow:3px 3px 0 var(--shadow)}
+</style>
+
+<button class="toggle" id="themeBtn" aria-label="Wissel licht/donker thema">◐ Thema</button>
+
+<header class="hero">
+  <div class="stage" aria-hidden="true"><div class="iso" id="iso"></div></div>
+  <div class="wrap">
+    <div class="eyebrow">Blokbot · art direction</div>
+    <h1>Een groter<br>geheel</h1>
+    <p class="lede">Van klungelig speelgoed-botje tot zwevende AI. <b>Robot-evolutie</b>, nieuwe mechanics, en een wereld — plus een prompt-bibliotheek om het artwork in Claude Design te maken.</p>
+    <div class="hero-meta">
+      <span class="tag">4–12 jaar</span>
+      <span class="tag t1">Tier 1 · Plastic &amp; Hout</span>
+      <span class="tag t2">Tier 2 · Neon</span>
+      <span class="tag t3">Tier 3 · Zwevend</span>
+      <span class="tag">15 prompts</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="visie">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-kicker">De visie</span></div>
+    <h2>Blokbot Academy</h2>
+    <p class="sec-intro">Eén robot die je adopteert en helpt opgroeien, dwars door drie werelden. De drie tiers wórden de drie werelden, verbonden op één isometrische wereldkaart. De speler groeit mee: begint icoon-simpel in Tier 1 en krijgt geleidelijk loops, functies en condities.</p>
+
+    <h3 style="margin-bottom:14px">Robot-evolutie · vaste stadia</h3>
+    <div class="stages">
+      <div class="stage-card"><div class="no">S0</div><div class="nm">Bouwdoos-bot</div><p>Losse blokken in een kist die je in elkaar zet. Onboarding.</p><span class="chip c-base">pre-Tier 1</span></div>
+      <div class="stage-card"><div class="no">S1</div><div class="nm">Speelgoed-bot</div><p>Rupsen, rode romp, gele kop, antenne. Klungelig & schattig.</p><span class="chip c-t1">Tier 1</span></div>
+      <div class="stage-card"><div class="no">S2</div><div class="nm">Circuit-bot</div><p>Slank metaal, cyaan glow, sensoren, gearticuleerde poten.</p><span class="chip c-t2">Tier 2</span></div>
+      <div class="stage-card"><div class="no">S3</div><div class="nm">Kern-bot</div><p>Zweeft, aura-ring, gloeiende kristal-kern. Geavanceerde AI.</p><span class="chip c-t3">Tier 3</span></div>
+      <div class="stage-card"><div class="no">S4</div><div class="nm">Ascended-bot</div><p>Mega-eindvorm. Cyaan + magenta glow. Beloning voor endgame.</p><span class="chip c-end">Endgame</span></div>
+    </div>
+
+    <h3 style="margin:30px 0 8px">Modules · de mix-and-match laag</h3>
+    <p class="sec-intro" style="margin-bottom:16px">Binnen elk stadium unlockbaar en te assembleren in de werkplaats.</p>
+    <div class="grid2">
+      <div class="info m1"><h3>Voortbeweging</h3><ul><li>Rupsen → Poten → Wielen → <b>Hover-thrusters</b> (kan later water/gaten oversteken)</li></ul></div>
+      <div class="info m2"><h3>Kop / Sensor</h3><ul><li>Basis-oog → Scanner-vizier → Radar-dome → <b>Kristal-kern</b> (unlockt condities)</li></ul></div>
+      <div class="info m3"><h3>Armen / Tools</h3><ul><li>Geen → <b>Grijper</b> (sleutels/cellen) → Magneet → Booster</li></ul></div>
+      <div class="info m4"><h3>Chassis &amp; Rug</h3><ul><li>Chassis = kleur/skin + energie. Rug: Jetpack, Loop-core, Schild. Plus cosmetics.</li></ul></div>
+    </div>
+
+    <h3 style="margin:34px 0 8px">Nieuwe spelmechanics</h3>
+    <p class="sec-intro" style="margin-bottom:16px">Progressief geïntroduceerd — de speler groeit mee met de complexiteit.</p>
+    <div class="grid2">
+      <div class="info m1"><h3>Verzamelen &amp; poorten</h3><ul><li>Energie-cellen &amp; sterren</li><li>Sleutels &amp; gekleurde deuren</li><li>Schakelaars, bewegende platforms</li><li>Teleporters, laadstation</li></ul></div>
+      <div class="info m2"><h3>Loops &amp; functies</h3><ul><li>Herhaal-blok (×2/×3-beugel)</li><li>Functie-chips (F1/F2)</li><li>Vraagt nieuwe tijdlijn-UI</li></ul></div>
+      <div class="info m3"><h3>Sensoren &amp; condities</h3><ul><li>Als/dan-blok ("als muur → draai")</li><li>Kleur-sensor-tegels</li><li>Knoppen die dingen activeren</li></ul></div>
+      <div class="info m4"><h3>Vijanden &amp; timing</h3><ul><li>Patrouille-bots, roest-monsters</li><li>Zagen, lasers, stoomventielen</li><li>Boss-mecha per wereld</li></ul></div>
+    </div>
+
+    <h3 style="margin:34px 0 12px">De wereld · schermflow</h3>
+    <div class="flow">
+      <div class="step">Titelscherm</div><div class="arr">→</div>
+      <div class="step">Wereldkaart / hub</div><div class="arr">→</div>
+      <div class="step">Level-select</div><div class="arr">→</div>
+      <div class="step">Werkplaats</div><div class="arr">→</div>
+      <div class="step">Voortgang</div>
+    </div>
+  </div>
+</section>
+
+<section id="prompts" style="background:var(--panel-2);border-top:5px solid var(--line);border-bottom:5px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-kicker">Deel 2</span></div>
+    <h2>Prompt-bibliotheek voor Claude Design</h2>
+    <p class="sec-intro">Plak eerst <b>Prompt 0 (Stijl-DNA)</b> in een nieuw design, daarna telkens één genummerde prompt. Elke prompt bouwt voort op Prompt 0. Alle labels in de output komen in het Nederlands.</p>
+
+    <article class="prompt base">
+      <header><span class="pnum">0</span><h3>Stijl-DNA · altijd eerst plakken</h3><button class="copy">Kopieer</button></header>
+      <pre>Je maakt artwork voor het isometrische voxel/speelgoed-coding-spel "Blokbot". Houd je strak
+aan deze visuele regels voor ALLES wat je tekent:
+
+VOXEL-LOOK
+- Isometrische kubussen: teken elke tegel/blok met transform: rotateX(55deg) rotateZ(-45deg).
+  Basis 56x56px, variabele hoogte. Elke kubus = een bovenvlak + een rechter- en een onder-zijvlak.
+- Kleurtinten per materiaal: bovenvlak = lichtste tint, zijvlakken trapsgewijs donkerder (3 tinten).
+  Platte kleurvlakken, GEEN gradients.
+- Dikke egale outlines (3-6px) in de lijnkleur van de tier. Op het bovenvlak border:3px solid &lt;lijn&gt;.
+- Chunky drop-shadow op panelen/kaarten: box-shadow: 0 12px 0 rgba(0,0,0,.3), ZONDER blur
+  (speelgoed/sticker-gevoel).
+
+TYPOGRAFIE &amp; CANVAS
+- Titels/labels in font 'Bungee' (blokletters, hoofdletters). UI-tekst in 'Fredoka'.
+- Canvas-achtergrond: zacht hemelsblauw #7ec8dd. Alle teksten in het NEDERLANDS.
+
+DRIE TIER-STIJLEN (kleurwerelden)
+- Tier 1 "Plastic &amp; Hout": warm, lijnkleur #1d3557, palet #ef4646 #ffd23f #57b845 #2f8fdd #e8c170.
+- Tier 2 "Neon-Blokken": donker #15171c/#2a3038, cyaan glow #35f0ff + groen #54ff9f;
+  gebruik box-shadow neon-glow en een zachte pulserende glow-animatie.
+- Tier 3 "Zwevende Blokken": donkerpaars #140b26/#5a2d91, magenta #e040dd, wit; platforms
+  zweven (zachte op-en-neer animatie) met een langzaam roterende aura-ring eromheen.
+
+ROBOT-ANATOMIE (basis, Tier 1) — gestapelde voxel-lagen van onder naar boven:
+1) rupsband-onderstel (donkergrijs #4a4a55 met zwarte wielgaten)
+2) romp (rood #f05045 met knopjes/lampjes)
+3) kop (geel #ffd23f, donkerblauw vizier #1d3557, twee cyaan oogjes #7ff0ff)
+4) korte nekpin (grijs)
+5) antenne met rood topblokje.
+
+Bevestig kort dat je deze stijl aanhoudt en wacht op mijn volgende prompt.</pre>
+    </article>
+
+    <div class="group-head"><span class="letter">A</span><h3>Robot-evolutie</h3></div>
+
+    <article class="prompt t1">
+      <header><span class="pnum">1</span><h3>Evolutie-tijdlijn</h3><button class="copy">Kopieer</button></header>
+      <pre>Maak één breed artwork-vel: de EVOLUTIE-TIJDLIJN van de Blokbot-robot, 5 stadia naast elkaar,
+verbonden met dikke voxel-pijlen ertussen. Elk stadium staat op een eigen podium-blok met een
+naamlabel (Bungee) eronder. Houd de isometrische voxel-stijl aan.
+
+1) "BOUWDOOS-BOT" — losse voxel-onderdelen die uit een open kist komen; nog niet in elkaar. Neutraal/plastic.
+2) "SPEELGOED-BOT" — de basis-robot in Tier 1-stijl (rupsen, rode romp, gele kop, antenne).
+3) "CIRCUIT-BOT" — slanker, metallic, Tier 2 neon-stijl: donker metaal met cyaan glow-lijnen,
+   gearticuleerde poten i.p.v. rupsen, scanner-vizier.
+4) "KERN-BOT" — Tier 3 zwevend: paars/wit lichaam met kristal-kern die gloeit magenta, roterende
+   aura-ring, geen wielen (hovert), zweeft boven zijn podium.
+5) "ASCENDED-BOT" — mega-eindvorm: groter, combineert cyaan + magenta glow, extra vleugel-/schild-
+   elementen, imposant maar nog steeds knuffelig-voxel.
+
+Toon boven de rij een dunne voortgangsbalk met sterren die per stadium voller wordt.</pre>
+    </article>
+
+    <article class="prompt t1">
+      <header><span class="pnum">2</span><h3>Module-catalogus</h3><button class="copy">Kopieer</button></header>
+      <pre>Maak een OVERZICHTSVEL van alle robot-modules als losse voxel-onderdelen, netjes op houten/metalen
+plankjes gegroepeerd per slot. Elk onderdeel apart getekend in isometrische voxel-stijl, met een klein
+Nederlands label en een klein slot-icoon. Toon per slot 3-4 varianten die oplopen in "tier-gevoel"
+(plastic -> neon -> zwevend/kristal).
+
+SLOTS EN VARIANTEN:
+- VOORTBEWEGING: Rupsen, Poten, Wielen, Hover-thrusters (met kleine blauwe vlam-blokjes).
+- KOP / SENSOR: Basis-oog, Scanner-vizier (cyaan streep-ogen), Radar-dome, Kristal-kern (magenta gloed).
+- ARMEN / TOOLS: Geen, Grijper-klauw, Magneet (rood/wit hoefijzer-voxel), Booster-arm.
+- CHASSIS: drie kleurskins per tier (rood/plastic, donker metaal/neon, paars/kristal).
+- RUG-MODULE: Jetpack, Loop-core (blauwe spiraal-blok), Schild-generator.
+
+Rechtsonder een klein rijtje COSMETICS: stickers, verfpotjes, een hoedje, een patroon-swatch.
+Elk onderdeel heeft de chunky drop-shadow en dikke outline.</pre>
+    </article>
+
+    <article class="prompt t1">
+      <header><span class="pnum">3</span><h3>Robot-werkplaats / garage</h3><button class="copy">Kopieer</button></header>
+      <pre>Ontwerp het WERKPLAATS/GARAGE-scherm (mobiel staand, ~9:16) waarin de speler zijn robot bouwt.
+Isometrische voxel-stijl, warme Tier 1-werkplaats-sfeer met wat neon-accenten.
+
+LAYOUT:
+- Bovenaan een header met titel "WERKPLAATS" (Bungee) en een terug-pijl-knop.
+- Groot midden-podium met de robot in isometrisch aanzicht op een draaiplateau (toon een subtiele
+  "draai"-pijl-indicator rondom). Om de robot heen zweven 5 module-slot-markers (voortbeweging, kop,
+  armen, chassis, rug) met een dun lijntje naar het betreffende lichaamsdeel.
+- Rechts/onder een inventaris-lade met scrollbare voxel-onderdelen (zoals in de module-catalogus),
+  waarvan sommige "vergrendeld" (grijs met slotje) en andere gekleurd/beschikbaar.
+- Onderaan een grote groene "BEVESTIG"-knop met vinkje en een energie-/stats-balkje dat verandert
+  per gekozen module.
+- Chunky knoppen met dikke #1d3557 outline en 0 12px 0 drop-shadow.</pre>
+    </article>
+
+    <div class="group-head"><span class="letter">B</span><h3>Wereld &amp; progressie</h3></div>
+
+    <article class="prompt t1">
+      <header><span class="pnum">4</span><h3>Titelscherm + logo</h3><button class="copy">Kopieer</button></header>
+      <pre>Maak een TITELSCHERM (mobiel staand ~9:16). Groot "BLOKBOT"-logo in Bungee, gestapeld als voxel-
+blokletters met dikke #1d3557 outline en 0 12px 0 drop-shadow, in de Tier 1-kleuren (rood/geel/groen/
+blauw per letter). Ondertitel in Fredoka: "Programmeer je robot!".
+
+Onder het logo de basis-Speelgoed-bot in isometrisch aanzicht die vrolijk op een klein grasblok-eilandje
+staat, met een paar zwevende command-blok-icoontjes (pijl-vooruit, draai, spring) eromheen. Grote gele
+"SPELEN"-knop met play-driehoek. Achtergrond hemelsblauw #7ec8dd met een paar zwevende voxel-wolkjes.</pre>
+    </article>
+
+    <article class="prompt t1">
+      <header><span class="pnum">5</span><h3>Wereldkaart / hub — het grotere geheel</h3><button class="copy">Kopieer</button></header>
+      <pre>Ontwerp de WERELDKAART/HUB — het overkoepelende scherm dat het "grotere geheel" laat zien. Eén grote
+isometrische voxel-wereld die uit DRIE verbonden biome-eilanden bestaat, met een kronkelend voxel-pad
+van level-nodes dat van eiland naar eiland loopt.
+
+EILANDEN (elk in zijn tier-stijl):
+- Eiland 1 "PLASTIC &amp; HOUT": groene grasblokken, zandpaadjes, water, bomen, warm. (Tier 1-palet)
+- Eiland 2 "NEON-STAD": donkere metalen blokken met cyaan glow-randen, zwevend in schemer. (Tier 2)
+- Eiland 3 "ZWEVENDE KERN": paarse zwevende platforms met magenta aura's, hoog in de lucht. (Tier 3)
+
+Verbind de eilanden met bruggen/paden. Op het pad staan ronde level-nodes: sommige met een ster-rating
+(1-3 sterren), de huidige node gemarkeerd met de robot-avatar erop, verderop vergrendelde nodes (grijs,
+slotje). Aan het eind van elk eiland een grotere BOSS-node met een dreigend voxel-mecha-silhouet.
+Bovenin een dunne balk met totaal-sterren en het huidige robot-evolutiestadium (klein icoon).</pre>
+    </article>
+
+    <article class="prompt t1">
+      <header><span class="pnum">6</span><h3>Level-select binnen een wereld</h3><button class="copy">Kopieer</button></header>
+      <pre>Maak het LEVEL-SELECT-scherm voor één wereld (neem Tier 1 "Plastic &amp; Hout"). Een verticaal kronkelend
+voxel-pad met ~9 level-nodes (isometrisch), van onder naar boven oplopend. Elke node = een chunky ronde/
+vierkante voxel-knop met levelnummer (Bungee).
+
+Statussen tonen: voltooid (met 1-3 gouden sterren erboven), huidige (robot-avatar staat erop, licht
+bobbend), en vergrendeld (grijs met hangslotje). Tussen nodes kleine decoraties (boompje, energie-cel).
+Bovenaan een header met wereldnaam + terug-knop; onderaan de voortgang "5/9 voltooid" met sterren-teller.</pre>
+    </article>
+
+    <article class="prompt t1">
+      <header><span class="pnum">7</span><h3>Voortgang / unlock-scherm</h3><button class="copy">Kopieer</button></header>
+      <pre>Ontwerp een VOORTGANG/UNLOCK-scherm dat het grotere geheel samenvat. Bovenaan een grote EVOLUTIE-METER:
+een horizontale voxel-balk met de 5 robot-stadia als mijlpaal-iconen; de bereikte stadia gekleurd, de
+rest grijs, met een "voortgangsstip" op de huidige positie.
+
+Daaronder een raster van BADGES/PRESTATIES als voxel-medailles (bijv. "Eerste sleutel", "10 sterren",
+"Boss verslagen", "Loop-meester", "Zonder fouten"): behaalde badges kleurrijk, nog-te-behalen grijs met
+silhouet. Rechtsboven een teller totaal-sterren en aantal ontgrendelde modules. Warme Tier 1-basis met
+subtiele neon/magenta accenten voor hogere prestaties.</pre>
+    </article>
+
+    <div class="group-head"><span class="letter">C</span><h3>Nieuwe mechanic-objecten</h3></div>
+
+    <article class="prompt t2">
+      <header><span class="pnum">8</span><h3>Object-sheet · verzamelen &amp; poorten</h3><button class="copy">Kopieer</button></header>
+      <pre>Maak een OBJECT-SHEET met alle "verzamelen &amp; poorten"-spelobjecten als losse isometrische voxel-objecten
+op een raster, elk met een klein Nederlands label. Teken elk object in Tier 1-stijl EN geef een klein
+"neon-variant"-miniatuurtje ernaast (Tier 2-kleuren) waar dat logisch is.
+
+OBJECTEN:
+- Energie-cel (gloeiend geel kristal-blokje) en Ster (verzamelbaar).
+- Sleutel (3 kleuren: rood/blauw/geel) + bijpassende Deur/poort-blok met kleurslot.
+- Schakelaar/knop-tegel (omhoog vs. ingedrukt-staat, beide tonen).
+- Bewegende platform-tegel (met richtingspijltjes die de baan aangeven).
+- Teleporter-paar (twee ringen met een swirl, verbonden met stippellijn).
+- Laadstation (een dok waar de robot energie bijlaadt, met batterij-icoon).
+Elk object chunky met dikke outline en 0 12px 0 drop-shadow.</pre>
+    </article>
+
+    <article class="prompt t2">
+      <header><span class="pnum">9</span><h3>Object-sheet · sensoren &amp; condities</h3><button class="copy">Kopieer</button></header>
+      <pre>Maak een OBJECT-SHEET voor "sensoren &amp; condities", isometrische voxel-stijl, elk met Nederlands label.
+Focus op Tier 2/3-look (donker + glow) want dit is later-spel-materiaal.
+
+OBJECTEN:
+- Kleur-sensor-vloertegels: 3 varianten (rood/blauw/groen glow-tegels) die een conditie triggeren.
+- Druk-knop (grote ronde voxel-knop, toon los + ingedrukt) die iets in de wereld activeert.
+- Als/dan-poort in de wereld: een diamant/oog-vormig voxel-blok dat gloeit; toon een "aan"- en "uit"-staat.
+- Een klein diagram-tegeltje dat laat zien: sensor -> vertakking (twee paden), puur visueel met pijlen.
+Gebruik cyaan #35f0ff en magenta #e040dd glows om "slim/sensor" over te brengen.</pre>
+    </article>
+
+    <article class="prompt t2">
+      <header><span class="pnum">10</span><h3>Vijanden &amp; boss-mecha</h3><button class="copy">Kopieer</button></header>
+      <pre>Maak een VIJANDEN-vel in isometrische voxel-stijl. Bovenste rij kleine vijanden (elk met Nederlands
+label), onderste helft een grote BOSS.
+
+KLEINE VIJANDEN:
+- Patrouille-bot: klein grijs-rood voxel-botje met boze oogjes en richtingspijltjes voor zijn patrouille-baan.
+- Roest-monster: bruinig/oranje brokkelig voxel-wezen.
+- Bewegende zaag (grijs tandwiel-voxel), Laserstraal-emitter (met rode glow-lijn), Stoomventiel (met witte stoom-blokjes) — als timing-gevaren.
+
+BOSS (per wereld, teken er één groot): een imposante voxel-mecha, 3-4x zo groot als de speler-robot,
+met dikke pantser-blokken, gloeiende ogen, en één duidelijk "zwak punt"-paneel dat oplicht. Geef 'm de
+Tier 2 neon-uitstraling (donker metaal + cyaan/rode glow). Dreigend maar nog steeds speelgoed-charmant.</pre>
+    </article>
+
+    <div class="group-head"><span class="letter">D</span><h3>Coding-UI blokken</h3></div>
+
+    <article class="prompt t3">
+      <header><span class="pnum">11</span><h3>Uitgebreid blok-palet</h3><button class="copy">Kopieer</button></header>
+      <pre>Ontwerp het uitgebreide COMMAND-BLOK-PALET als een rij chunky voxel-knoppen (zoals de bestaande
+actieknoppen), elk met een duidelijk wit icoon en een klein Nederlands label eronder. Behoud de kleur-
+codering en dikke outlines.
+
+BESTAAND (opnieuw tekenen voor consistentie):
+- VOORUIT (groen #57b845, pijl-omhoog), LINKS (blauw #2f8fdd, bocht-pijl), RECHTS (blauw, gespiegeld),
+  SPRING (oranje #f77f00, spring-pijl met pootjes).
+
+NIEUW:
+- HERHAAL-LUS: een beugel/haak-vorm (paars) met een klein "x2/x3"-tellertje — toont dat er commando's
+  binnen de lus genest kunnen worden.
+- FUNCTIE-CHIP: een inklikbare cartridge/chip (cyaan) met label "F1" / "F2".
+- ALS/DAN: een diamant-vormige knop (magenta) met een oog/sensor-icoon.
+- WACHT/TIMING: een knop (grijs) met een klok/zandloper-icoon.
+
+Toon ze zowel in "actief" (fel, klikbaar) als "inactief/uitgegrijsd" staat.</pre>
+    </article>
+
+    <article class="prompt t3">
+      <header><span class="pnum">12</span><h3>Programmeer-paneel met loops &amp; functies</h3><button class="copy">Kopieer</button></header>
+      <pre>Ontwerp het PROGRAMMEER-PANEEL (de tijdlijn) in de nieuwe, rijkere vorm. Onderin een mobiel spel-scherm:
+een horizontale/gewikkelde rij command-slots waarin de speler blokken heeft geplaatst.
+
+TOON CONCREET:
+- Een reeks gevulde slots: VOORUIT, VOORUIT, dan een HERHAAL-LUS-beugel die visueel OM twee geneste
+  commando's (LINKS, VOORUIT) heen zit met een "x3"-teller.
+- Daarna een FUNCTIE-CHIP "F1" in de rij, plus een apart klein "F1 ="-mini-paneeltje dat laat zien welke
+  blokken in de functie zitten.
+- Eén leeg/gestippeld slot dat de volgende plek aangeeft, en het huidige-uitvoering-slot met witte rand.
+Links de dobbelsteen-knop (energie), rechts een grote groene START-knop met play-driehoek en een rode
+prullenbak-knop. Alles chunky voxel/speelgoed met dikke outlines en drop-shadows. Labels in het Nederlands.</pre>
+    </article>
+
+    <div class="group-head"><span class="letter">E</span><h3>Extra sfeer &amp; juice</h3></div>
+
+    <article class="prompt t1">
+      <header><span class="pnum">13</span><h3>Level-voltooid-scherm</h3><button class="copy">Kopieer</button></header>
+      <pre>Maak het LEVEL-VOLTOOID-scherm (mobiel staand). Groot vrolijk paneel met "GOED ZO!" (Bungee) en drie
+grote gouden sterren-voxels bovenaan (toon 2 van 3 gevuld, 1 leeg-omlijnd) met confetti-blokjes die
+vallen in de spelkleuren (#ef4646 #ffd23f #57b845 #2f8fdd #f77f00).
+
+Midden: de robot die juicht op een doel-blok. Onder de sterren een kleine "evolutie +"-indicator die
+laat zien dat de evolutie-meter een stukje vult. Knoppenrij onderaan: "OPNIEUW" (herhaal-pijl), "VOLGENDE"
+(groene pijl-vooruit), "KAART" (kaart-icoon). Chunky knoppen, dikke outlines, 0 12px 0 drop-shadow.</pre>
+    </article>
+
+    <article class="prompt t1">
+      <header><span class="pnum">14</span><h3>Beloningen &amp; cosmetics-sheet</h3><button class="copy">Kopieer</button></header>
+      <pre>Maak een vrolijk BELONINGEN/COSMETICS-vel in isometrische voxel-stijl: alle leuke, niet-functionele
+spullen waarmee kinderen hun robot personaliseren. Raster van losse voxel-items met Nederlands label.
+
+INCLUDEER:
+- Verfpotjes/kleurskins (rijtje kleur-swatches als blikjes).
+- Stickers (ster, bliksem, hartje, vlam) als platte voxel-plaatjes.
+- Hoedjes/accessoires (kroontje, helm, propeller-petje, cowboyhoed) — allemaal voxel.
+- Patronen (stippen, camo, strepen) als swatch-blokjes.
+- Een paar "zeldzame" glow-items in Tier 2/3-stijl (cyaan/magenta) om progressie te belonen.
+Toon elk item met de chunky drop-shadow; markeer 2-3 items als "vergrendeld" (slotje) voor de meta-progressie.</pre>
+    </article>
+  </div>
+</section>
+
+<section id="hoe">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-kicker">Werkwijze</span></div>
+    <h2>Zo gebruik je dit in Claude Design</h2>
+    <div class="note">Tip: begin met <b>Prompt 1</b> (evolutie) en <b>Prompt 5</b> (wereldkaart) — die laten het "grotere geheel" het sterkst zien.</div>
+    <ol class="how">
+      <li>Open claude.ai/design, nieuw project. Plak <b>Prompt 0</b> en controleer dat de bevestiging de stijl correct samenvat.</li>
+      <li>Plak per keer één genummerde prompt. Controleer: isometrische kubussen, dikke #1d3557 outlines, <code>0 12px 0</code> drop-shadows, Bungee/Fredoka fonts, Nederlandse labels, juiste tier-kleuren.</li>
+      <li>Itereer met korte bijstuur-instructies ("meer glow op Tier 2", "labels groter", enz.).</li>
+      <li>Vergelijk met de bestaande <code>Artwork Levels en Robots.dc.html</code> zodat nieuw artwork naadloos aansluit.</li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Blokbot — art direction &amp; prompt-bibliotheek · voxel-stijl · Tier 1 Plastic &amp; Hout / Tier 2 Neon / Tier 3 Zwevend</div>
+</footer>
+
+<script>
+(function(){
+  // Theme toggle
+  var btn=document.getElementById('themeBtn');
+  btn.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    var next = cur==='dark' ? 'light' : (cur==='light' ? 'dark' :
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'light':'dark'));
+    document.documentElement.setAttribute('data-theme',next);
+  });
+
+  // Copy buttons
+  document.querySelectorAll('.prompt').forEach(function(card){
+    var btn=card.querySelector('.copy');
+    var pre=card.querySelector('pre');
+    btn.addEventListener('click',function(){
+      var text=pre.textContent;
+      var done=function(){
+        var old=btn.textContent; btn.textContent='Gekopieerd ✓'; btn.classList.add('done');
+        setTimeout(function(){btn.textContent=old; btn.classList.remove('done');},1600);
+      };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(function(){fallback(text);done();});
+      } else { fallback(text); done(); }
+    });
+  });
+  function fallback(text){
+    var ta=document.createElement('textarea'); ta.value=text;
+    ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta);
+    ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta);
+  }
+
+  // Build isometric voxel robot (mini) in hero using stacked cubes
+  var iso=document.getElementById('iso');
+  if(iso){
+    // layers: [size, z, top, s1(right darker), s2(bottom darker)]
+    var layers=[
+      {sz:96,z:0,  t:'#4a4a55',a:'#2b2b33',b:'#3a3a44'}, // treads base
+      {sz:84,z:26, t:'#f05045',a:'#9c2828',b:'#d63a3a'}, // body red
+      {sz:68,z:86, t:'#ffd23f',a:'#c78d1b',b:'#f0b429'}, // head yellow
+      {sz:24,z:162,t:'#ef4646',a:'#9c2828',b:'#c93636'}  // antenna tip
+    ];
+    layers.forEach(function(L){
+      var c=document.createElement('div'); c.className='cube';
+      var off=-L.sz/2;
+      c.style.left=off+'px'; c.style.top=off+'px'; c.style.width=L.sz+'px'; c.style.height=L.sz+'px';
+      var h=L.z; // side height from ground for this layer's lift illusion
+      var top=document.createElement('div'); top.className='top';
+      top.style.cssText='inset:0;width:'+L.sz+'px;height:'+L.sz+'px;background:'+L.t+
+        ';border:3px solid #1d3557;transform:translateZ('+(L.z+ (L.sz>80?26: L.sz>60?60: 12))+'px)';
+      // simpler: just place top face at its z; add two side faces for depth
+      var depth = L.sz>80?26:(L.sz>60?60:12);
+      top.style.transform='translateZ('+(L.z+depth)+'px)';
+      var s1=document.createElement('div'); s1.className='s1';
+      s1.style.cssText='left:0;top:100%;width:'+L.sz+'px;height:'+depth+'px;transform-origin:top;transform:rotateX(90deg) translateZ('+L.z+'px);background:'+L.b+';border:3px solid #1d3557;border-top:none';
+      var s2=document.createElement('div'); s2.className='s2';
+      s2.style.cssText='right:100%;top:0;width:'+depth+'px;height:'+L.sz+'px;transform-origin:right;transform:rotateY(90deg) translateZ('+L.z+'px);background:'+L.a+';border:3px solid #1d3557;border-right:none';
+      c.appendChild(s1); c.appendChild(s2); c.appendChild(top);
+      iso.appendChild(c);
+    });
+  }
+})();
+</script>
